@@ -80,6 +80,8 @@ func main() {
 	run("flatpak", "build-finish", buildDir,
 		"--command="+shellCmd,
 		"--share=network",
+		"--socket=wayland",
+		"--device=dri",
 		"--filesystem=/nix/store:ro",
 	)
 
@@ -130,6 +132,8 @@ func main() {
 		"--filesystem="+cwd,
 		"--filesystem=/nix/store:ro",
 		"--share=network",
+		"--socket=wayland",
+		"--device=dri",
 		"--cwd="+cwd,
 		"--command="+shellCmd,
 		appID,
